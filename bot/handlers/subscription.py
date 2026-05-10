@@ -150,7 +150,8 @@ async def process_email(message: types.Message, state: FSMContext):
         else:
             await msg.edit_text(f"✅ تم إرسال الدعوة لـ {email}! يرجى فحص إيميلك.")
     else:
-        await msg.edit_text(f"❌ خطأ: {result['error']}")
+        logger.error(f"Invite failure for {email}: {result['error']}")
+        await msg.edit_text(f"❌ حدث خطأ أثناء إنشاء الدعوة:\n`{result['error']}`\n\nيرجى التواصل مع الدعم.")
     
     await state.clear()
 

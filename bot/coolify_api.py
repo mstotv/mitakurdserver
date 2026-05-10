@@ -75,7 +75,13 @@ class CoolifyAPI:
             cur.close()
             conn.close()
             
+            if not result:
+                return {"success": False, "error": "INVITATION_NOT_CREATED: Query returned no result."}
+                
             return {"success": True, "data": {"link": result[0]}}
+        except psycopg2.Error as e:
+            logger.error(f"DB_DEBUG_DATABASE_ERROR: {e.pgcode} - {e.pgerror}")
+            return {"success": False, "error": f"COOLIFY_DB_ERROR ({e.pgcode}): {e.pgerror}"}
         except Exception as e:
-            logger.error(f"DB_DEBUG_ERROR: {e}")
-            return {"success": False, "error": f"V4_DATABASE_ERROR: {str(e)}"}
+            logger.error(f"DB_DEBUG_GENERIC_ERROR: {e}")
+            return {"success": False, "error": f"INTERNAL_ERROR: {str(e)}"}
