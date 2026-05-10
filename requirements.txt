@@ -1,0 +1,6 @@
+aiogram==3.10.0
+asyncpg
+psycopg2-binary
+pycryptodome
+aiohttp
+python-dotenv
